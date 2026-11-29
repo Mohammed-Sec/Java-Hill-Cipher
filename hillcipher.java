@@ -13,24 +13,24 @@ import java.util.ArrayList;
 public class hillcipher {
     ArrayList <Character> text =new <Character> ArrayList();
     
-    public String encrypt_3x3(String text,int[][]key){
-        String cipher="";
-       text=text.toLowerCase();
-        for(int i=0;i<text.length();i++){
-            this.text.add(text.charAt(i));
-            
+  public String encrypt_3x3(String text, int[][] key) {
+        ArrayList<Character> text_temp = new ArrayList<>();
+        String cipher = "";
+        text = text.toLowerCase();
+        for (int i = 0; i < text.length(); i++) {
+            text_temp.add(text.charAt(i));
         }
-        if(this.text.size()%3!=0){//padding
-            this.text.add('x');
+        while (text_temp.size() % 3 != 0) { // pad with 'x' until divisible by 3
+            text_temp.add('x');
         }
-     for(int i = 0; i < this.text.size(); i += 3) {
+        for (int i = 0; i < text_temp.size(); i += 3) {
             for (int row = 0; row < 3; row++) {
                 int sum = 0;
                 for (int col = 0; col < 3; col++) {
-                    int charValue = this.text.get(i + col)-'a'; 
+                    int charValue = text_temp.get(i + col) - 'a';
                     sum += key[row][col] * charValue;
                 }
-                char cipherChar = (char) ((sum % 26) + 'a');
+                char cipherChar = (char) (((sum % 26) + 26) % 26 + 'a');
                 cipher += cipherChar;
             }
         }
